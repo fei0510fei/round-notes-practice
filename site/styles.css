@@ -33,7 +33,7 @@ main:focus, h2:focus { outline: 0; }
 .skip:focus { display: block; padding: 12px; }
 .wrap { width: min(1312px, 92%); margin-inline: auto; }
 header { border-bottom: 1px solid var(--rule); }
-.mast, h1, nav, #save, figcaption, .legend, .legend span, .check > div, .strip h3, footer {
+.mast, h1, nav, #save, figcaption, .legend, .legend span, .check > div, .strip h3 {
   display: flex;
   align-items: center;
 }
@@ -185,9 +185,20 @@ details { font-size: 14px; }
 details p { margin-top: 10px; }
 summary { cursor: pointer; font-weight: 550; }
 summary:hover { text-decoration: underline; }
-footer { gap: 15px; align-items: baseline; justify-content: space-between; color: var(--quiet);
-  font-size: 14px; border-top: 1px solid var(--rule); padding: 20px 0 32px; margin-top: 34px; }
-footer details { max-width: 64ch; }
+footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4px clamp(28px, 4vw, 56px);
+  align-items: baseline;
+  color: var(--quiet);
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+  padding: 10px 0 28px;
+  margin-top: 34px;
+}
+footer details { grid-column: 2; max-width: min(100%, 64ch); }
+footer summary { width: fit-content; padding: 12px 0; }
+footer a { display: inline-block; color: var(--blue); margin-top: 4px; padding: 12px 0; text-underline-offset: 3px; }
 footer details[open] { color: var(--ink); }
 
 .history-filters { grid-template-columns: repeat(3, 1fr) auto; align-items: end; }
@@ -235,7 +246,9 @@ td:nth-child(n + 3):nth-child(-n + 5) { font-family: var(--code); font-size: 14p
   .check { margin: 12px 0 19px; }
   .history-filters { grid-template-columns: 1fr 1fr; }
   .lane { min-height: 46px; }
-  footer { flex-direction: column; }
+  footer { grid-template-columns: minmax(0, 1fr); padding-top: 20px; }
+  footer details { grid-column: 1; }
+  footer > p { margin-bottom: 8px; }
 }
 @media (max-width: 640px) {
   .wrap { width: calc(100% - 32px); }
@@ -313,7 +326,7 @@ td:nth-child(n + 3):nth-child(-n + 5) { font-family: var(--code); font-size: 14p
   .counts { margin-top: 8px; }
   .lanes-head, .lane { min-height: 26px; }
   dl { grid-template-columns: 69px 1fr; gap: 4px; }
-  footer { margin-top: 7px; padding: 6px 0; }
+  footer { display: block; margin-top: 7px; padding: 6px 0; }
   tr { break-inside: avoid; }
   .lane[aria-pressed=true] .key { background: transparent; color: var(--red); }
 }

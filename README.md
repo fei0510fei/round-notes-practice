@@ -8,7 +8,9 @@ All four teams, the two floor plans and all 768 rounds were invented for this ex
 
 ## Try it
 
-Serve the `site` directory with a static HTTP server. For example, from the root of the repository, with Python 3.9 or later installed, run
+[Open Round Notes](https://round-notes-practice.pages.dev/) in a current browser. The source link and the MIT terms are at the foot of the page.
+
+To run it locally, serve the `site` directory with a static HTTP server. For example, with Python 3.9 or later installed, run this from the root of the repository.
 
 ```sh
 python3 -m http.server 8080 --bind 127.0.0.1 --directory site
